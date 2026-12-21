@@ -7,6 +7,10 @@ description: "Create or revise a personal sports year in review, Sport Wrapped, 
 
 Make a personal sports film. Aim for a story a friend can follow without knowing the athlete. Deliver a playable vertical MP4 when possible, a preview with simulated Reels controls and an editable local project. Use the person's language. Russian and English templates are available. The skill has no account access of its own.
 
+## Starting from a GitHub link
+
+When asked to install and start this skill from GitHub, use the [complete folder](https://github.com/trixdade/skills/tree/main/skills/sport-wrapped) with the host's installer. See [agent setup](README.md#agent-setup) for the Git fallback. Reuse an existing installation. Read the local instructions and start the intake in the same turn. Wait for automatic discovery only if the host requires it. If the user only requested installation or a review, respect that scope.
+
 ## Start with the person
 
 Check the request, supplied files, environment and available connectors. Ask **only unanswered questions**, together, in plain language. If the user just wants a demo, run `demo` with synthetic data and skip the personal intake. For revisions, keep the existing decisions.

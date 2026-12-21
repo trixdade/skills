@@ -4,21 +4,27 @@ Agent skills with working examples, local tools and the checks I use before shar
 
 [По-русски](README.ru.md)
 
+## Give your agent one link
+
+Paste this line into Codex, Claude Code or another coding agent with GitHub and local file access.
+
+```text
+Install Sport Wrapped and start it in this chat https://github.com/trixdade/skills/tree/main/skills/sport-wrapped
+```
+
+The agent can install the [skill folder](https://github.com/trixdade/skills/tree/main/skills/sport-wrapped) directly and start by asking where you log workouts and which photos it may use. A bare URL may just open a page. Include the short request to make your intent clear. Your agent may ask before installing.
+
 ## Skills
 
-- [**Sport Wrapped**](skills/sport-wrapped/SKILL.md) — turn a year of workouts and selected photos into a vertical film for Reels. Reconcile Apple Health, Strava, Strong and other logs, spot double counts, then cut a story around the athlete's best moments. Includes a phone preview, 14 adaptable layouts and a local MP4 exporter. [Quick start](skills/sport-wrapped/) · [Download ZIP](https://raw.githubusercontent.com/trixdade/skills/main/dist/sport-wrapped.zip)
+- [**Sport Wrapped**](skills/sport-wrapped/) — turn a year of workouts and selected photos into a vertical film for Reels. Reconcile Apple Health, Strava, Strong and other logs, spot double counts and build a story around your best moments. Includes a phone preview, 14 adaptable layouts and a local MP4 exporter.
 
 [![Sport Wrapped demo with four illustrated frames](previews/sport-wrapped/frames.jpg)](skills/sport-wrapped/)
 
-[See the motion](previews/sport-wrapped/motion.gif) · [Check the Reels overlay](previews/sport-wrapped/overlay.jpg)
+[See the motion](previews/sport-wrapped/motion.gif) · [Check the Reels overlay](previews/sport-wrapped/overlay.jpg) · [Agent instructions](skills/sport-wrapped/SKILL.md)
 
-## Give it to your agent
+**For agents** — when asked to install and start Sport Wrapped, use [the setup steps](skills/sport-wrapped/README.md#agent-setup) for `skills/sport-wrapped`. Read the installed `SKILL.md` in the same turn and begin the intake. For a demo request use fictional data only.
 
-Attach the [ZIP](https://raw.githubusercontent.com/trixdade/skills/main/dist/sport-wrapped.zip) in a chat that can open files and run local code. Send this message.
-
-> Unpack Sport Wrapped and follow SKILL.md. Make my year in sport into a Reels video. First ask where I record workouts and where you can get photos. Show the preview with the controls over it.
-
-For a dry run, ask for the fictional demo. The demo includes no personal files. The [setup guide](skills/sport-wrapped/README.md) covers permanent installation, supported sources and video dependencies.
+If GitHub is unavailable to the agent, [ZIP download](https://raw.githubusercontent.com/trixdade/skills/main/dist/sport-wrapped.zip) is also available.
 
 ## Tools
 

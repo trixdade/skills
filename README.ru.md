@@ -4,21 +4,27 @@
 
 [English](README.md)
 
+## Как начать
+
+Скопируй одну строку и отправь в Codex, Claude Code или другому агенту с доступом к GitHub и локальным файлам.
+
+```text
+Установи и сразу запусти Sport Wrapped в этом чате https://github.com/trixdade/skills/tree/main/skills/sport-wrapped
+```
+
+Агент установит [папку скилла](https://github.com/trixdade/skills/tree/main/skills/sport-wrapped), прочитает инструкцию и спросит, за какой год собирать ролик, где записаны тренировки и какие фотографии можно использовать. Установку иногда нужно подтвердить. Одна ссылка без просьбы может открыть только описание.
+
+Чтобы сначала посмотреть пример, добавь «Покажи демо на вымышленных данных». Доступ к личным файлам для него не нужен.
+
 ## Скиллы
 
-- [**Sport Wrapped**](skills/sport-wrapped/SKILL.md) — спортивный год в одном вертикальном видео для Reels. Агент собирает тренировки, сверяет дубли, подбирает фото, находит интересные факты и делает монтаж. Внутри 14 типов слайдов, крупные цифры, анимированные графики, мягкие свуши и примерка интерфейса Reels. [Скачать ZIP](https://raw.githubusercontent.com/trixdade/skills/main/dist/sport-wrapped.zip)
+- [**Sport Wrapped**](skills/sport-wrapped/) — спортивный год в одном вертикальном видео для Reels. Агент сверяет тренировки, находит дубли и интересные факты, подбирает фото и делает монтаж. Внутри 14 типов слайдов, крупные цифры, анимированные графики, мягкие свуши и примерка интерфейса Reels.
 
 [![Четыре кадра из демонстрационного ролика](previews/sport-wrapped/frames.jpg)](skills/sport-wrapped/)
 
 [Посмотреть переходы](previews/sport-wrapped/motion.gif) · [Проверить кадры с интерфейсом Reels](previews/sport-wrapped/overlay.jpg)
 
-## Как начать
-
-Скачай [архив целиком](https://raw.githubusercontent.com/trixdade/skills/main/dist/sport-wrapped.zip), прикрепи к чату с агентом, который умеет читать файлы и запускать код, и напиши ему следующее.
-
-> Распакуй Sport Wrapped, прочитай SKILL.md и собери мой спортивный год в ролик для Reels. Сначала уточни, где взять тренировки и фото. Покажи спорные дни, а перед экспортом — как слайды выглядят с кнопками Reels. Видео сделай на русском.
-
-Для постоянной установки положи папку `sport-wrapped` целиком в `~/.codex/skills/` или `~/.claude/skills/`. В Windows папка пользователя открывается через `%USERPROFILE%`. В новом чате Codex можно вызвать `$sport-wrapped`, в Claude Code — `/sport-wrapped`.
+**Для агента** — если пользователь попросил установить и запустить Sport Wrapped, следуй [инструкции по установке](skills/sport-wrapped/README.md#agent-setup) для `skills/sport-wrapped`. Открой установленный [SKILL.md](skills/sport-wrapped/SKILL.md) и начни опрос в текущем чате. Если доступ к GitHub ограничен, есть [резервный ZIP](https://raw.githubusercontent.com/trixdade/skills/main/dist/sport-wrapped.zip).
 
 ## Что понадобится
 

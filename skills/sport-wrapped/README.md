@@ -2,23 +2,42 @@
 
 Turn a year of workouts into a vertical film. The agent starts with your training sources, reconciles overlapping logs, selects a handful of moments and renders a 9:16 recap with an editable story.
 
-[Download the whole skill](https://raw.githubusercontent.com/trixdade/skills/main/dist/sport-wrapped.zip) · [На русском](https://github.com/trixdade/skills/blob/main/README.ru.md) · [Agent instructions](SKILL.md)
+[По-русски](https://github.com/trixdade/skills/blob/main/README.ru.md) · [Agent instructions](SKILL.md) · [See the motion](https://github.com/trixdade/skills/blob/main/previews/sport-wrapped/motion.gif)
+
+## Send one line to your agent
+
+```text
+Install Sport Wrapped and start it in this chat https://github.com/trixdade/skills/tree/main/skills/sport-wrapped
+```
+
+```text
+Установи и сразу запусти Sport Wrapped в этом чате https://github.com/trixdade/skills/tree/main/skills/sport-wrapped
+```
+
+Use a coding agent with GitHub and local file access. It can start by asking for your year, devices, training sources and photo preferences. Add “show me a fictional demo first” to try it without personal data. No manual download is needed. Installation permissions depend on the agent.
 
 ![Four example frames from the fictional demo](https://raw.githubusercontent.com/trixdade/skills/main/previews/sport-wrapped/frames.jpg)
 
-## Get started
+## Agent setup
 
-Attach the ZIP to a file-capable coding agent. Say **“Unpack Sport Wrapped, read SKILL.md and make my sports year in review. Ask me where I track workouts and which photos you can use. Show me the Reels preview before export.”**
+When the user requests installation, install **only** `skills/sport-wrapped` from `trixdade/skills` on `main`. A link by itself is a reference. Respect the host's permission prompts. If the skill is already installed, reuse it and preserve local edits.
 
-For repeat use, extract the entire `sport-wrapped` folder into your agent's skills directory. Common locations are `~/.codex/skills/` and `~/.claude/skills/`. Keep `assets/`, `scripts/` and `references/` beside `SKILL.md`. Start a new conversation and ask for `$sport-wrapped` in Codex or `/sport-wrapped` in Claude Code.
+1. **Codex** — give the folder URL above to `$skill-installer`. For a direct Git checkout the helper accepts `--method git --url https://github.com/trixdade/skills/tree/main/skills/sport-wrapped`. Use the returned install path.
+2. **Other agents** — use the agent's native GitHub skill installer when available. For a Git fallback, clone `https://github.com/trixdade/skills.git` at `main` with depth 1 into a fresh temporary directory. Copy only `skills/sport-wrapped` into the agent's skill directory as `sport-wrapped`. Claude Code uses `~/.claude/skills/sport-wrapped` for a personal install. Keep all scripts, references, fonts and sounds together. If persistent installation is unavailable, use the checked-out folder for this session and tell the user.
+3. **Verify** that the chosen folder has [SKILL.md](SKILL.md), [the entry point](scripts/wrap.py), [the player](assets/player.html), [layouts](assets/scenes.js), fonts, audio and [the source guide](references/sources.md). If something is missing, repair the installation before claiming success.
+4. **Start now when requested.** Open the local `SKILL.md` directly and follow “Start with the person” in the current chat, even when automatic skill discovery refreshes on a later turn. Ask only missing intake questions. Defer access to photos, workouts and accounts until the user selects the sources. The intake itself needs no video dependencies.
 
-Want to see the design first? Run this from the extracted skill folder in a private workspace. It creates a sibling directory for the demo.
+## Optional demo
+
+From a private directory, replace `SKILL` with the installed folder's absolute path and use a new output folder.
 
 ```sh
-python3 scripts/wrap.py demo ../wrapped-example --lang en
+python3 "SKILL/scripts/wrap.py" demo "wrapped-example" --lang en
 ```
 
-On Windows use `py -3 scripts\wrap.py demo ..\wrapped-example --lang en`. Open `preview.html` inside the example directory. Try the arrow keys, Space and the Reels menu. The example is synthetic. The HTML player is silent.
+On Windows use `py -3 "SKILL/scripts/wrap.py" demo "wrapped-example" --lang en`. Open `wrapped-example/preview.html`. Try the arrow keys, Space and the Reels menu. The example is synthetic. The HTML player is silent.
+
+If your agent cannot access GitHub, attach the [complete ZIP](https://raw.githubusercontent.com/trixdade/skills/main/dist/sport-wrapped.zip) instead.
 
 ## Bring what you already have
 
