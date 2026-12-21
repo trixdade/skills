@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sport Wrapped"
+  short_description: "Собрать спортивный год в ролик с фото и музыкой"
+  default_prompt: "С помощью $sport-wrapped собери мой спортивный год в вертикальный ролик. Сверь источники, покажи спорные дни и сделай предпросмотр под Reels."
