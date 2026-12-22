@@ -10,6 +10,7 @@ source = root / "skills" / name
 files = {
     "SKILL.md",
     "README.md",
+    "README.en.md",
     "agents/openai.yaml",
     "assets/player.html",
     "assets/scenes.js",

@@ -1,65 +1,67 @@
 # Sport Wrapped
 
-Turn a year of workouts into a vertical film. The agent starts with your training sources, reconciles overlapping logs, selects a handful of moments and renders a 9:16 recap with an editable story.
+Собери свой спортивный год в одном вертикальном ролике для Reels. ИИ-агент сверит тренировки, найдёт интересные факты и смонтирует видео из твоих фотографий и анимированных графиков.
 
-[По-русски](https://github.com/trixdade/skills/blob/main/README.ru.md) · [Agent instructions](SKILL.md) · [See the motion](https://github.com/trixdade/skills/blob/main/previews/sport-wrapped/motion.gif)
+[English](README.en.md) · [Посмотреть анимацию](https://github.com/trixdade/skills/blob/main/previews/sport-wrapped/motion.gif) · [Пример с интерфейсом Reels](https://github.com/trixdade/skills/blob/main/previews/sport-wrapped/overlay.jpg)
 
-## Send one line to your agent
+## Как запустить
 
-```text
-Install Sport Wrapped and start it in this chat https://github.com/trixdade/skills/tree/main/skills/sport-wrapped
-```
+На компьютере открой Codex, Claude Code или другого агента с доступом к GitHub и локальным файлам. **Скопируй и отправь ему всю строку.**
 
 ```text
 Установи и сразу запусти Sport Wrapped в этом чате https://github.com/trixdade/skills/tree/main/skills/sport-wrapped
 ```
 
-Use a coding agent with GitHub and local file access. It can start by asking for your year, devices, training sources and photo preferences. Add “show me a fictional demo first” to try it without personal data. No manual download is needed. Installation permissions depend on the agent.
+Агент спросит, за какой год собрать видео, какими устройствами ты пользуешься, где записаны тренировки и откуда можно взять фото. Если агент запросит подтверждение установки, проверь название скилла и путь. Скачивать ZIP вручную не нужно.
 
-![Four example frames from the fictional demo](https://raw.githubusercontent.com/trixdade/skills/main/previews/sport-wrapped/frames.jpg)
+**Хочешь сначала посмотреть пример?** Добавь к команде «Сначала покажи демо на вымышленных данных». Для демо доступ к твоим тренировкам, фото и аккаунтам не понадобится.
 
-## Agent setup
+![Четыре кадра Sport Wrapped на вымышленных данных](https://raw.githubusercontent.com/trixdade/skills/main/previews/sport-wrapped/frames.jpg)
 
-When the user requests installation, install **only** `skills/sport-wrapped` from `trixdade/skills` on `main`. A link by itself is a reference. Respect the host's permission prompts. If the skill is already installed, reuse it and preserve local edits.
+## Что можно использовать
 
-1. **Codex** — give the folder URL above to `$skill-installer`. For a direct Git checkout the helper accepts `--method git --url https://github.com/trixdade/skills/tree/main/skills/sport-wrapped`. Use the returned install path.
-2. **Other agents** — use the agent's native GitHub skill installer when available. For a Git fallback, clone `https://github.com/trixdade/skills.git` at `main` with depth 1 into a fresh temporary directory. Copy only `skills/sport-wrapped` into the agent's skill directory as `sport-wrapped`. Claude Code uses `~/.claude/skills/sport-wrapped` for a personal install. Keep all scripts, references, fonts and sounds together. If persistent installation is unavailable, use the checked-out folder for this session and tell the user.
-3. **Verify** that the chosen folder has [SKILL.md](SKILL.md), [the entry point](scripts/wrap.py), [the player](assets/player.html), [layouts](assets/scenes.js), fonts, audio and [the source guide](references/sources.md). If something is missing, repair the installation before claiming success.
-4. **Start now when requested.** Open the local `SKILL.md` directly and follow “Start with the person” in the current chat, even when automatic skill discovery refreshes on a later turn. Ask only missing intake questions. Defer access to photos, workouts and accounts until the user selects the sources. The intake itself needs no video dependencies.
+Достаточно одного источника тренировок. Фотографии и музыку можно добавить позже.
 
-## Optional demo
+| Твои данные | Как агент их использует |
+|---|---|
+| Apple Health (XML или ZIP), Strava (CSV с английскими заголовками или ZIP), Strong (CSV) или обычная таблица | Прочитает тренировки на компьютере и покажет возможные дубли. |
+| Garmin, Pacero, Dawn Patrol, другие приложения или записи вручную | Приведёт доступные записи к [общему формату](references/data.md). Автоматического подключения к этим сервисам нет. |
+| Папка с фотографиями или выбранный альбом | Сопоставит снимки с тренировками по датам и, если разрешишь, местам. Без фото использует графику. |
+| Аудиофайл, который можно использовать в ролике | Подстроит монтаж под ритм. Можно оставить только звуки переходов и выбрать песню при публикации Reels. |
 
-From a private directory, replace `SKILL` with the installed folder's absolute path and use a new output folder.
+Есть [инструкции для Mac и Windows, iPhone и Android](references/sources.md). Ты выбираешь, какие источники открыть и какие данные попадут в кадр. Для личного проекта используй папку вне публичного репозитория. Если достаточно небольшой выгрузки тренировок, не передавай агенту весь архив здоровья.
+
+## Что получится
+
+- Вертикальное видео 1080 × 1920, 30 кадров в секунду, H.264 со стереозвуком AAC, если доступны [инструменты для экспорта](references/run.md).
+- Интерактивное превью с двумя вариантами длины подписи Reels. Перед публикацией проверь расположение текста ещё и в Instagram.
+- Редактируемый сценарий и отдельная таблица для проверки тренировок. В [описании 14 макетов](references/design.md) есть календарь активности, рейтинг видов спорта, фотоальбом, объём силовых тренировок, волны, набор высоты и дистанции.
+
+## Демо и экспорт на компьютере
+
+Для превью без фото нужен Python 3.10 или новее. Для обработки фотографий понадобится FFmpeg. Для видео также нужны Node.js 20+, Playwright, Chromium и ffprobe.
+
+Если хочешь запустить демо вручную, замени `SKILL` на полный путь к установленному скиллу. Выполни команду в личной папке, где ещё нет каталога `wrapped-example`.
 
 ```sh
-python3 "SKILL/scripts/wrap.py" demo "wrapped-example" --lang en
+python3 "SKILL/scripts/wrap.py" demo "wrapped-example" --lang ru
 ```
 
-On Windows use `py -3 "SKILL/scripts/wrap.py" demo "wrapped-example" --lang en`. Open `wrapped-example/preview.html`. Try the arrow keys, Space and the Reels menu. The example is synthetic. The HTML player is silent.
+В Windows замени `python3` на `py -3`. Открой `wrapped-example/preview.html`. Используй стрелки, пробел и меню Reels. HTML-превью работает без звука. Чтобы собрать английскую версию, используй `--lang en`.
 
-If your agent cannot access GitHub, attach the [complete ZIP](https://raw.githubusercontent.com/trixdade/skills/main/dist/sport-wrapped.zip) instead.
+Если у агента нет доступа к GitHub, передай ему [архив скилла](https://raw.githubusercontent.com/trixdade/skills/main/dist/sport-wrapped.zip).
 
-## Bring what you already have
+<a id="agent-setup"></a>
 
-| Input | What the agent does |
-|---|---|
-| Apple Health XML/ZIP, Strava activity CSV/ZIP, Strong CSV, or a simple CSV | Imports workout fields locally and highlights possible double counts. |
-| Garmin, Pacero, Dawn Patrol, other exports or manual records | Converts selected fields to [the common table](references/data.md). These services are not connected automatically. |
-| A folder, selected photos or an authorized album | Pairs sports with dates and optional places. Without photos, the film uses the included artwork. |
-| A track you can use | Times cuts to the tempo and mixes transition sounds. Without a song you can add one later in Reels. |
+## Инструкция для агента
 
-One source is enough. You decide what counts, what to show and what stays private. No account or full-library access is required to run a local demo. There are [separate paths](references/sources.md) for Mac, Windows, iPhone and Android.
+Устанавливай скилл по просьбе пользователя. Если он прислал только ссылку, уточни цель. Учитывай разрешения среды. Если скилл уже установлен, используй имеющуюся копию и сохрани локальные правки.
 
-## What comes out
+1. **В Codex** передай ссылку на папку в `$skill-installer`. Для установки через Git используй `--method git --url https://github.com/trixdade/skills/tree/main/skills/sport-wrapped`. Сохрани путь, который вернул установщик.
+2. **В других агентах** используй встроенный установщик скиллов с GitHub. Запасной вариант — клонируй ветку `main` репозитория `https://github.com/trixdade/skills.git` с глубиной 1 в новую временную папку. Установи только папку `skills/sport-wrapped` целиком под именем `sport-wrapped`. Для личной установки в Claude Code используй `~/.claude/skills/sport-wrapped`. Если постоянная установка недоступна, работай из временной копии в этой сессии и сообщи об этом пользователю.
+3. **Проверь установку.** Нужны [SKILL.md](SKILL.md), [скрипт запуска](scripts/wrap.py), [проигрыватель](assets/player.html), [макеты](assets/scenes.js), шрифты, звуки и [инструкции по источникам](references/sources.md). Восстанови недостающие файлы до подтверждения установки.
+4. **Если пользователь попросил запустить скилл**, открой локальный `SKILL.md` и начни с раздела «Start with the person» в этом же чате. Задай только те вопросы, на которые ещё нет ответов. Дождись выбора источников до обращения к фото, тренировкам и аккаунтам. Начать опрос можно без установки видеоредактора и зависимостей для экспорта.
 
-- An offline preview, a mock Reels overlay with two caption lengths, an editable story and a private review ledger.
-- A 1080 × 1920 H.264 video at 30 fps with stereo AAC, animated counters and soft transitions. Available when the agent can run the [video tools](references/run.md).
-- Up to 14 built-in scene layouts, including an activity calendar, top sports, a photo album, strength volume, surfing, outdoor elevation, distances and a final summary. Edit the order and captions using the [scene guide](references/design.md).
+## Что входит в скилл
 
-The script uses Python 3.10+ for the graphic preview. Photos use FFmpeg. Video also needs Node 20+, Playwright, Chromium and ffprobe. Russian and English are built in. Automated checks measure text and verify the export. The overlay approximates a phone screen. Check the result in your own posting preview.
-
-Keep your personal project outside this folder and outside public repositories. The renderer uses local files. A hosted agent or connector has its own data handling. Do not share an entire health archive when a small workout export will do.
-
-## Included resources
-
-The typefaces are [Unbounded](assets/fonts/Unbounded-OFL.txt), [Oswald](assets/fonts/Oswald-OFL.txt) and [Golos Text](assets/fonts/GolosText-OFL.txt), each bundled with its SIL Open Font License. The four transition sounds are original synthetic effects. No personal training history, photos, login credentials or commercial music are included.
+Шрифты [Unbounded](assets/fonts/Unbounded-OFL.txt), [Oswald](assets/fonts/Oswald-OFL.txt) и [Golos Text](assets/fonts/GolosText-OFL.txt) распространяются с лицензиями SIL Open Font License. Четыре звука переходов созданы синтетически. В комплекте нет личных фотографий, истории тренировок, данных для входа или коммерческой музыки.
